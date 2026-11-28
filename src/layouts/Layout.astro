@@ -48,6 +48,9 @@ const imageURL = new URL(image, Astro.site);
 
     <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
 
+    <!-- AR Web hand controls: inert unless this page is framed by a listed app origin. -->
+    <script is:inline src="/ar-bridge.js" data-app-origin="http://localhost:8080"></script>
+
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
