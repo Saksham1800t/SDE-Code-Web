@@ -55,6 +55,9 @@ const imageURL = new URL(image, Astro.site);
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: PRODUCT_NAME,
+      // Backups for Google's site name, most preferred first. The lowercase host goes last: it is
+      // what Google may show if it rejects the others, instead of the hosting domain's name.
+      alternateName: ['SDECode', Astro.site?.host],
       url: Astro.site?.toString(),
     })} />
   </head>
