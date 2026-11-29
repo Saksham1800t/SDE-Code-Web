@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { PRODUCT_NAME } from '../config';
+import { PRODUCT_NAME, AR_URL } from '../config';
 
 interface Props {
   title: string;
@@ -50,6 +50,12 @@ const imageURL = new URL(image, Astro.site);
 
     <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
 
+    <!-- Marks the page when it is shown inside a frame (the AR view), so links back to the AR view
+         can be hidden there: the AR app refuses to load inside a frame. Runs before paint. -->
+    <script is:inline>
+      if (window.self !== window.top) document.documentElement.classList.add('framed');
+    </script>
+
     <!-- AR hand controls: inert unless this page is framed by the app the script is loaded from. -->
     <script is:inline src="https://ar.sdeview.workers.dev/ar-bridge.js"></script>
 
@@ -94,6 +100,7 @@ const imageURL = new URL(image, Astro.site);
     <footer class="site-footer">
       <div class="container site-footer-inner">
         <span>&copy; {new Date().getFullYear()} {PRODUCT_NAME}</span>
+        <a href={AR_URL} data-ar-link>View in AR</a>
       </div>
     </footer>
 

@@ -42,6 +42,11 @@ code, pre {
   font-family: var(--font-mono);
 }
 
+/* Inside the AR view, links to the AR view lead nowhere (see Layout.astro). */
+.framed [data-ar-link] {
+  display: none;
+}
+
 .container {
   max-width: var(--content-width);
   margin: 0 auto;

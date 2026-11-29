@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import DownloadButton from '../components/DownloadButton';
 import { getLatestRelease } from '../lib/releases';
-import { TAGLINE, PRODUCT_NAME } from '../config';
+import { TAGLINE, PRODUCT_NAME, AR_URL } from '../config';
 
 const release = await getLatestRelease();
 
@@ -184,6 +184,19 @@ const faqs = [
     </div>
   </section>
 
+  <section class="ar" data-ar-link>
+    <div class="container">
+      <div class="ar-band">
+        <div class="ar-band-text">
+          <span class="showcase-eyebrow">AR view</span>
+          <h2>See this website in AR</h2>
+          <p>Open it on an Android phone in Chrome and the site floats in front of your camera. Point, pinch and scroll with your bare hand. On a computer, you get a QR code to scan.</p>
+        </div>
+        <a class="btn btn--primary ar-band-button" href={AR_URL}>View in AR</a>
+      </div>
+    </div>
+  </section>
+
   <section class="faq">
     <div class="container">
       <span class="showcase-eyebrow">Frequently asked</span>
@@ -224,7 +237,7 @@ const faqs = [
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 },
   });
 
-  document.querySelectorAll<HTMLElement>('.feature-block, .pillar-card, .faq-item').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('.feature-block, .pillar-card, .ar-band, .faq-item').forEach((el) => {
     gsap.from(el, {
       opacity: 0,
       y: 36,
@@ -238,7 +251,7 @@ const faqs = [
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     ScrollTrigger.getAll().forEach((t) => t.kill());
     gsap.globalTimeline.clear();
-    document.querySelectorAll<HTMLElement>('.hero-eyebrow, .hero-word, .hero-sub, .hero-cta, .ide-mock, .feature-block, .pillar-card, .faq-item').forEach((el) => {
+    document.querySelectorAll<HTMLElement>('.hero-eyebrow, .hero-word, .hero-sub, .hero-cta, .ide-mock, .feature-block, .pillar-card, .ar-band, .faq-item').forEach((el) => {
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
@@ -629,6 +642,42 @@ const faqs = [
     color: var(--text-secondary);
     font-size: var(--font-size-sm);
     line-height: 1.6;
+  }
+
+  .ar {
+    padding: var(--space-8) 0;
+  }
+
+  .ar-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-8);
+    border: 1px solid var(--accent-purple);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--accent-purple) 10%, var(--bg-secondary));
+  }
+
+  .ar-band-text {
+    flex: 1 1 320px;
+    max-width: 640px;
+  }
+
+  .ar-band .showcase-eyebrow {
+    margin-bottom: 0;
+  }
+
+  .ar-band h2 {
+    font-size: var(--font-size-lg);
+    margin: var(--space-2) 0;
+  }
+
+  .ar-band p {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.7;
   }
 
   .faq {
