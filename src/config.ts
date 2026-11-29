@@ -7,4 +7,4 @@ export const TAGLINE = 'The AI-first IDE.';
 
 // Same backend the desktop app talks to (SDE-Code-Backend, see its own serverConfig.ts) — the
 // suggestions form writes into the same MongoDB instance rather than standing up a second one.
-export const BACKEND_URL = 'https://sde-code-backend-production.up.railway.app';
+export const BACKEND_URL = 'https://sde-code-backend.onrender.com';
