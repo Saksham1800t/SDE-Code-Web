@@ -8,7 +8,7 @@ order: 4
 
 ## A real Debug Adapter Protocol client
 
-The Debugger is a genuine DAP client — for Python, it drives `debugpy`, the same debug adapter VS Code itself uses. Extensions can contribute additional debug adapters for other languages via `contributes.debugAdapters`.
+The Debugger is a genuine DAP client — for Python, it drives `debugpy`, the same debug adapter VS Code itself uses. Additional debug adapters for other languages come built into the app; adding one from a marketplace download isn't supported yet.
 
 ## Setting breakpoints
 

@@ -8,7 +8,7 @@ order: 2
 
 ![Autocomplete suggesting notify.error() in a real TypeScript file](/demos/editing-intellisense.gif)
 
-SDE Code speaks the real Language Server Protocol (LSP) — for Python, it spawns and talks to `pyright`. That gets you genuine completion, hover documentation, go-to-definition, live diagnostics, **Find All References**, and workspace-wide symbol search (`#` in [Quick Open](/docs/navigation)) — not a heuristic approximation. Extensions can contribute additional language servers via `contributes.languageServers` in their manifest.
+SDE Code speaks the real Language Server Protocol (LSP) — for Python, it spawns and talks to `pyright`. That gets you genuine completion, hover documentation, go-to-definition, live diagnostics, **Find All References**, and workspace-wide symbol search (`#` in [Quick Open](/docs/navigation)) — not a heuristic approximation. Additional language servers come built into the app; adding one from a marketplace download isn't supported yet.
 
 ## Editor display settings
 
@@ -36,7 +36,7 @@ Press `Ctrl+I` with a selection to open Inline Chat — describe an edit in plac
 
 ## Snippets
 
-Define your own code snippets per language from **Settings → Text Editor → Snippets**, or use ones contributed by extensions.
+Define your own code snippets per language from **Settings → Text Editor → Snippets**, or install snippet packs from the Extension Marketplace.
 
 ## Search & bulk rename
 
